@@ -1,168 +1,1069 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gopass - The Password Manager for Developers</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Code+Pro&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gopass — The password manager that lives in your terminal</title>
+  <meta name="description" content="gopass is the open-source, terminal-first password manager for teams and individuals. Every secret is an encrypted file in a Git repo you own. No server. No account.">
+  <link rel="canonical" href="https://www.gopass.pw/">
+  <link rel="icon" href="favicon.ico">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.gopass.pw/">
+  <meta property="og:title" content="gopass — The password manager that lives in your terminal">
+  <meta property="og:description" content="Every secret is an encrypted file in a Git repo you own. Fast to use, easy to share with a team, trivial to script. No server. No account.">
+  <meta property="og:image" content="https://www.gopass.pw/img/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="gopass — The password manager for your terminal">
+  <meta name="twitter:description" content="Encrypted files, Git history, team sharing. No server, no account.">
+
+  <!-- Preload self-hosted variable fonts -->
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-    <header class="main-header">
-        <div class="container">
-            <a href="#" class="logo">
-                <img src="img/gopass_gopher-sm.png" alt="gopass logo">
-                <span>gopass</span>
-            </a>
-            <nav class="main-nav">
-                <a href="#features">Features</a>
-                <a href="#ecosystem">Ecosystem</a>
-                <a href="#security">Security</a>
-                <a href="https://github.com/gopasspw/gopass/tree/master/docs" target="_blank" rel="noopener noreferrer">Docs</a>
-            </nav>
+  <!-- =======================================================================
+       Sticky Navigation
+       ======================================================================= -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#top" class="brand" aria-label="gopass home">
+          <img src="img/logo.png" alt="" width="26" height="40">
+          <span>gopass</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#quickstart">Quick start</a>
+          <a href="#features">Features</a>
+          <a href="#teams">Teams</a>
+          <a href="#automate">Automate</a>
+          <a href="#integrations">Integrations</a>
+          <a href="https://github.com/gopasspw/gopass/tree/master/docs" target="_blank" rel="noopener noreferrer">Docs <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://github.com/gopasspw/gopass" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <span>GitHub</span>
+          <span class="gh-stars" aria-label="GitHub stars">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span id="gh-stars-count">7.3k</span>
+          </span>
+        </a>
+        <a href="#quickstart" class="btn btn-primary">Get started</a>
+        <button id="nav-menu-btn" class="nav-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-links">
+      <a href="#quickstart">Quick start</a>
+      <a href="#features">Features</a>
+      <a href="#teams">Teams</a>
+      <a href="#automate">Automate</a>
+      <a href="#integrations">Integrations</a>
+      <a href="https://github.com/gopasspw/gopass/tree/master/docs" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+    </div>
+    <a href="https://github.com/gopasspw/gopass" class="btn btn-outline" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+  </nav>
+
+  <main>
+
+    <!-- =====================================================================
+         Hero
+         ===================================================================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-dots"></div>
+        <div class="hero-wash-amber"></div>
+        <div class="hero-wash-cyan"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span id="hero-release">Latest release v1.17.5</span>
+            <span class="hero-badge-sep" aria-hidden="true">·</span>
+            <span>drop-in replacement for pass</span>
+          </div>
+
+          <h1 class="hero-title">
+            The password manager that lives in
+            <span class="hero-highlight">your terminal<svg class="hero-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C58 3.2 184 2.4 258 7.8" stroke="#22d3ee" stroke-width="3.2" stroke-linecap="round"/></svg></span>.
+          </h1>
+
+          <p class="hero-lead">
+            gopass keeps every secret as an encrypted file in a Git repo you own. Find it with a fuzzy search, pipe it into a script, share it with your team, sync it everywhere. <strong>No server. No account.</strong>
+          </p>
+
+          <div class="hero-install">
+            <code id="hero-install-code" class="hero-install-cmd" data-shell>brew install gopass</code>
+            <button id="hero-install-copy" class="copy-btn" type="button" data-copy="brew install gopass" aria-label="Copy install command"></button>
+          </div>
+
+          <p class="hero-install-meta">
+            Showing <span id="hero-os-label">macOS</span>.
+            <a href="#quickstart">Debian, Fedora, Arch, Windows &amp; more →</a>
+          </p>
+
+          <ul class="hero-facts">
+            <li>GPG or age</li>
+            <li>Git-synced</li>
+            <li>Works offline</li>
+            <li>Linux · macOS · Windows · BSD</li>
+          </ul>
         </div>
-    </header>
 
-    <main>
-        <section id="hero" class="hero-section">
-            <div class="container">
-                <h1>The Password Manager for Developers and Power Users.</h1>
-                <p class="subtitle">Manage your passwords, secrets, and credentials from the command line with the power of Git and GPG. Free, open-source, and extensible.</p>
-                <div class="hero-visual">
-                    <pre><code>$ gopass ls
-gopass
-└── personal
-    └── email
-$ gopass show personal/email
-hunter2
-$ gopass generate work/aws-access-key 24
-✔ Copied work/aws-access-key to clipboard.</code></pre>
-                </div>
-                <div class="cta-buttons">
-                    <a href="#get-started" class="btn btn-primary">Get Started</a>
-                    <a href="https://github.com/gopasspw/gopass" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-                </div>
+        <div class="hero-visual">
+          <img src="img/logo.png" alt="The gopass gopher wearing a gold padlock" class="hero-gopher" width="68" height="106">
+
+          <div class="terminal-window" role="region" aria-label="Interactive gopass terminal demo">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-tabs" role="tablist" aria-label="Terminal scenes">
+                <button class="terminal-tab" type="button" role="tab" aria-selected="true">retrieve</button>
+                <button class="terminal-tab" type="button" role="tab" aria-selected="false">generate</button>
+                <button class="terminal-tab" type="button" role="tab" aria-selected="false">inject</button>
+                <button class="terminal-tab" type="button" role="tab" aria-selected="false">share</button>
+              </div>
+              <button id="terminal-replay" class="terminal-replay" type="button" aria-label="Replay terminal scene" title="Replay scene">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+              </button>
             </div>
-        </section>
-
-        <section id="features" class="features-section">
-            <div class="container">
-                <h2>A Password Manager That Works the Way You Do</h2>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>Command-Line First</h3>
-                        <p>Work faster and more efficiently. gopass is designed for the command line with a clean and intuitive interface. Never leave your terminal to retrieve a password again.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Secure by Design</h3>
-                        <p>Your secrets are safe. gopass uses GPG for strong, end-to-end encryption. Your data is stored locally, under your control.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Version Control with Git</h3>
-                        <p>Track every change. gopass uses Git to version your password store, giving you a complete history of all modifications. Easily sync your secrets across multiple devices.</p>
-                    </div>
-                     <div class="feature-card">
-                        <h3>Extensible & Customizable</h3>
-                        <p>Make it your own. With a rich ecosystem of add-ons, you can integrate it with your browser, Git credentials, and more.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Multi-User Support</h3>
-                        <p>Share secrets securely. gopass supports sharing passwords and secrets with your team or family, all while maintaining strong encryption.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h3>Cross-Platform</h3>
-                        <p>Use it anywhere. gopass works on macOS, Linux, and Windows. Your secrets are accessible wherever you are.</p>
-                    </div>
-                </div>
+            <div id="hero-terminal-body" class="terminal-body" aria-live="off">
+              <div class="term-line"><span class="sh-prompt">$</span><span class="sh-gopass">gopass</span> find aws</div>
+              <div class="term-line term-out">work/aws/console</div>
+              <div class="term-line term-out">work/aws/deploy-key</div>
+              <div class="term-line"><span class="sh-prompt">$</span><span class="sh-gopass">gopass</span> show <span class="sh-flag">-c</span> work/aws/console</div>
+              <div class="term-line term-out"><span class="term-ok-check">✔</span>Copied work/aws/console. Clipboard clears in 45s.</div>
             </div>
-        </section>
-
-        <section id="ecosystem" class="ecosystem-section">
-            <div class="container">
-                <h2>Extend gopass to Fit Your Workflow</h2>
-                <div class="addon-cards">
-                    <div class="addon-card">
-                        <h4>Browser Integration</h4>
-                        <p>Seamlessly fill passwords in your browser. <strong>gopass-bridge</strong> brings the power of gopass to Firefox and Chrome.</p>
-                        <a href="https://github.com/gopasspw/gopassbridge" target="_blank" rel="noopener noreferrer">Learn More &rarr;</a>
-                    </div>
-                    <div class="addon-card">
-                        <h4>Git Credential Helper</h4>
-                        <p>Manage your Git credentials with gopass. Store and retrieve your Git tokens and passwords securely with <strong>git-credential-gopass</strong>.</p>
-                        <a href="https://github.com/gopasspw/git-credential-gopass" target="_blank" rel="noopener noreferrer">Learn More &rarr;</a>
-                    </div>
-                    <div class="addon-card">
-                        <h4>Have I Been Pwned?</h4>
-                        <p>Check for compromised passwords with <strong>gopass-hibp</strong> to ensure they haven't been exposed in a data breach.</p>
-                        <a href="https://github.com/gopasspw/gopass-hibp" target="_blank" rel="noopener noreferrer">Learn More &rarr;</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="security" class="security-section">
-             <div class="container">
-                <h2>Your Security is Our Priority</h2>
-                <div class="security-points">
-                    <div class="security-point">
-                        <h3>Open Source and Transparent</h3>
-                        <p>gopass is free and open-source. Inspect the code, contribute, and be confident that there are no backdoors. We believe in community and transparency to build secure software.</p>
-                         <a href="https://github.com/gopasspw/gopass" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
-                    </div>
-                    <div class="security-point">
-                        <h3>Proven Cryptography</h3>
-                        <p>gopass relies on GnuPG (GPG), the gold standard for open-source encryption. Your secrets are encrypted with battle-tested algorithms, and your private keys never leave your machine.</p>
-                        <a href="https://github.com/gopasspw/gopass/blob/master/docs/security.md" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Read Security Docs</a>
-                    </div>
-                </div>
-             </div>
-        </section>
-
-        <section id="get-started" class="get-started-section">
-            <div class="container">
-                <h2>Get Started in Minutes</h2>
-                <div class="install-steps">
-                    <div class="step">
-                        <h4>1. Install</h4>
-                        <p>Use your favorite package manager.</p>
-                        <pre><code># macOS
-brew install gopass
-
-# Arch Linux
-sudo pacman -S gopass</code></pre>
-                    </div>
-                    <div class="step">
-                        <h4>2. Initialize</h4>
-                        <p>Initialize your password store.</p>
-                        <pre><code>gopass init</code></pre>
-                    </div>
-                    <div class="step">
-                        <h4>3. Start Using</h4>
-                        <p>Generate your first password.</p>
-                        <pre><code>gopass generate my-email 20</code></pre>
-                    </div>
-                </div>
-                 <a href="https://github.com/gopasspw/gopass/blob/master/docs/setup.md" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Full Installation Guide</a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="main-footer-bottom">
-        <div class="container">
-            <h3>Join the Community</h3>
-            <p>gopass is built by the community. We welcome contributions from everyone.</p>
-            <div class="footer-links">
-                <a href="https://github.com/gopasspw/gopass/issues" target="_blank" rel="noopener noreferrer">Report a Bug</a>
-                <a href="https://github.com/gopasspw/gopass/issues" target="_blank" rel="noopener noreferrer">Request a Feature</a>
-                <a href="https://github.com/gopasspw/gopass/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
-            </div>
-            <p class="copyright">&copy; 2024 The gopass Authors. All rights reserved.</p>
+          </div>
+          <p class="terminal-caption">Illustrative session. Click a tab to explore.</p>
         </div>
-    </footer>
+      </div>
+    </section>
 
+    <!-- =====================================================================
+         Trust Strip
+         ===================================================================== -->
+    <section class="trust-strip" aria-label="Key facts">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+          </svg>
+          <div>
+            <div class="trust-title">MIT licensed</div>
+            <div class="trust-sub">free and open source</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>
+          </svg>
+          <div>
+            <div class="trust-title">GPG or age</div>
+            <div class="trust-sub">your choice of crypto</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>
+          </svg>
+          <div>
+            <div class="trust-title">Git-native</div>
+            <div class="trust-sub">history and sync built in</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <div>
+            <div class="trust-title">Runs everywhere</div>
+            <div class="trust-sub">Linux, macOS, Windows, BSD</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+          </svg>
+          <div>
+            <div class="trust-title">Drop-in for pass</div>
+            <div class="trust-sub">reads ~/.password-store</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Quick Start
+         ===================================================================== -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <span class="eyebrow">Quick start</span>
+        <h2 class="section-title">From zero to your first secret in about two minutes.</h2>
+        <p class="section-lead">Three steps. Everything below is copy-paste, and every command works the same on Linux, macOS, Windows and the BSDs.</p>
+
+        <div class="steps">
+
+          <!-- Step 1: Install -->
+          <div class="step-row">
+            <div class="step-meta">
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3 class="step-title">Install</h3>
+                <p class="step-desc">One binary. Use the package manager you already have.</p>
+              </div>
+            </div>
+
+            <div class="step-content">
+              <div id="install-tabs" class="pill-tabs" role="tablist" data-tabs aria-label="Installation platform">
+                <button id="tab-homebrew" class="pill-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-homebrew">Homebrew</button>
+                <button id="tab-debian" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-debian" tabindex="-1">Debian / Ubuntu</button>
+                <button id="tab-fedora" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-fedora" tabindex="-1">Fedora / RHEL</button>
+                <button id="tab-arch" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-arch" tabindex="-1">Arch Linux</button>
+                <button id="tab-windows" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-windows" tabindex="-1">Windows</button>
+                <button id="tab-alpine" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-alpine" tabindex="-1">Alpine</button>
+                <button id="tab-bsd" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-bsd" tabindex="-1">FreeBSD / OpenBSD</button>
+                <button id="tab-source" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-source" tabindex="-1">From source</button>
+                <button id="tab-binary" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-binary" tabindex="-1">Binary</button>
+              </div>
+
+              <!-- Homebrew -->
+              <div id="panel-homebrew" class="tab-panel" role="tabpanel" aria-labelledby="tab-homebrew">
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>brew install gopass
+
+# or, on macOS with MacPorts
+sudo port install gopass</code></pre>
+                    <button class="copy-btn" type="button" data-copy="brew install gopass" aria-label="Copy Homebrew command"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Debian / Ubuntu -->
+              <div id="panel-debian" class="tab-panel" role="tabpanel" aria-labelledby="tab-debian" hidden>
+                <div class="callout callout-warn" role="note">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <div>
+                    <strong>Don't install the <code class="inline-code">gopass</code> package from the official Debian/Ubuntu repositories.</strong> It is an unrelated project. Use our repository below.
+                  </div>
+                </div>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>curl https://packages.gopass.pw/repos/gopass/gopass-archive-keyring.gpg | sudo tee /usr/share/keyrings/gopass-archive-keyring.gpg >/dev/null
+cat &lt;&lt; EOF | sudo tee /etc/apt/sources.list.d/gopass.sources
+Types: deb
+URIs: https://packages.gopass.pw/repos/gopass
+Suites: stable
+Architectures: all amd64 arm64 armhf
+Components: main
+Signed-By: /usr/share/keyrings/gopass-archive-keyring.gpg
+EOF
+sudo apt update
+sudo apt install gopass gopass-archive-keyring</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy Debian/Ubuntu commands"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fedora / RHEL -->
+              <div id="panel-fedora" class="tab-panel" role="tabpanel" aria-labelledby="tab-fedora" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>dnf install gopass</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy Fedora command"></button>
+                  </div>
+                  <div class="code-panel-foot">You might need to run <code class="inline-code">dnf copr enable daftaupe/gopass</code> first.</div>
+                </div>
+              </div>
+
+              <!-- Arch -->
+              <div id="panel-arch" class="tab-panel" role="tabpanel" aria-labelledby="tab-arch" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>pacman -S gopass</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy Arch Linux command"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Windows -->
+              <div id="panel-windows" class="tab-panel" role="tabpanel" aria-labelledby="tab-windows" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell># WinGet (includes Git &amp; GnuPG prerequisites)
+winget install -e --source winget --id Git.Git
+winget install -e --source winget --id GnuPG.Gpg4win
+winget install -e --source winget --id gopass.gopass
+
+# or with Scoop
+scoop install gopass</code></pre>
+                    <button class="copy-btn" type="button" data-copy="winget install -e --source winget --id Git.Git&#10;winget install -e --source winget --id GnuPG.Gpg4win&#10;winget install -e --source winget --id gopass.gopass" aria-label="Copy Windows commands"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Alpine -->
+              <div id="panel-alpine" class="tab-panel" role="tabpanel" aria-labelledby="tab-alpine" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>apk add gopass</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy Alpine command"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FreeBSD / OpenBSD -->
+              <div id="panel-bsd" class="tab-panel" role="tabpanel" aria-labelledby="tab-bsd" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>cd /usr/ports/security/gopass &amp;&amp; make install</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy BSD ports command"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- From source -->
+              <div id="panel-source" class="tab-panel" role="tabpanel" aria-labelledby="tab-source" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>go install github.com/gopasspw/gopass@latest</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy go install command"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Binary -->
+              <div id="panel-binary" class="tab-panel" role="tabpanel" aria-labelledby="tab-binary" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell># Download the archive for your platform from GitHub Releases, then:
+tar -xzf gopass-*.tar.gz gopass
+sudo mv gopass /usr/local/bin/</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy binary install steps"></button>
+                  </div>
+                  <div class="code-panel-foot">
+                    <a href="https://github.com/gopasspw/gopass/releases/latest" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-700); font-weight: 500;">Download latest release ↗</a> — Releases ship with an SBOM for each archive.
+                  </div>
+                </div>
+              </div>
+
+              <p class="step-note">
+                gopass itself has no hard dependencies. The default setup uses <code class="inline-code">gpg</code> for encryption and <code class="inline-code">git</code> for history.
+                <a href="https://github.com/gopasspw/gopass/blob/master/docs/setup.md" target="_blank" rel="noopener noreferrer">Full setup guide ↗</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Set up -->
+          <div class="step-row">
+            <div class="step-meta">
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3 class="step-title">Set up</h3>
+                <p class="step-desc">Create a new store, join your team's, or reuse your pass store.</p>
+              </div>
+            </div>
+
+            <div class="step-content">
+              <div id="setup-tabs" class="pill-tabs" role="tablist" data-tabs aria-label="Setup mode">
+                <button id="tab-fresh" class="pill-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-fresh">Start fresh</button>
+                <button id="tab-team" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-team" tabindex="-1">Join a team store</button>
+                <button id="tab-pass" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-pass" tabindex="-1">Coming from pass</button>
+              </div>
+
+              <div id="panel-fresh" class="tab-panel" role="tabpanel" aria-labelledby="tab-fresh">
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>gopass setup</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy setup command"></button>
+                  </div>
+                </div>
+                <p class="step-note">
+                  A short wizard: pick (or create) a key, optionally add a Git remote. Your store is created in <code class="inline-code">~/.local/share/gopass/stores/root</code>.
+                </p>
+                <div class="flag-chips">
+                  <div class="flag-chip">
+                    <code>--crypto=age</code>
+                    <span>use age instead of GPG</span>
+                  </div>
+                  <div class="flag-chip">
+                    <code>--storage=fs</code>
+                    <span>plain files, no Git</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="panel-team" class="tab-panel" role="tabpanel" aria-labelledby="tab-team" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>gopass clone git@git.example.org:platform/secrets.git work
+gopass ls</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy clone command"></button>
+                  </div>
+                </div>
+                <p class="step-note">
+                  Ask an existing member to run <code class="inline-code">gopass recipients add you@example.org</code> and push. Clone once and your team's secrets appear under <code class="inline-code">work/</code>.
+                </p>
+              </div>
+
+              <div id="panel-pass" class="tab-panel" role="tabpanel" aria-labelledby="tab-pass" hidden>
+                <div class="code-panel">
+                  <div class="code-panel-body">
+                    <pre><code data-shell>gopass ls</code></pre>
+                    <button class="copy-btn" type="button" aria-label="Copy ls command"></button>
+                  </div>
+                </div>
+                <p class="step-note">
+                  Nothing to migrate. gopass automatically picks up <code class="inline-code">~/.password-store</code> on first run and stays compatible with <code class="inline-code">pass</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Use it -->
+          <div class="step-row">
+            <div class="step-meta">
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3 class="step-title">Use it</h3>
+                <p class="step-desc">The nine commands you'll use every day.</p>
+              </div>
+            </div>
+
+            <div class="step-content">
+              <div class="code-panel">
+                <div class="code-panel-body">
+                  <pre><code data-shell>gopass generate web/example.com 24   # create a random 24-character password
+gopass show -c web/example.com       # copy it (the clipboard clears itself)
+gopass web/example.com               # short form of `gopass show`
+gopass insert work/db/prod           # store a value you already have
+gopass otp -c work/github            # current one-time code
+gopass find github                   # search all entries
+gopass edit work/db/prod             # open in $EDITOR
+gopass sync                          # pull and push every remote
+gopass                               # no args: interactive shell with tab-completion</code></pre>
+                  <button class="copy-btn" type="button" aria-label="Copy everyday commands"></button>
+                </div>
+              </div>
+
+              <div class="doc-cards">
+                <a class="doc-card" href="https://github.com/gopasspw/gopass/tree/master/docs/commands" target="_blank" rel="noopener noreferrer">
+                  <div class="doc-card-head">
+                    <span>All commands</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <p>Every flag, documented.</p>
+                </a>
+                <a class="doc-card" href="https://github.com/gopasspw/gopass/blob/master/docs/config.md" target="_blank" rel="noopener noreferrer">
+                  <div class="doc-card-head">
+                    <span>Configuration</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <p>Tune autosync, clipboard, generators.</p>
+                </a>
+                <a class="doc-card" href="https://github.com/gopasspw/gopass/blob/master/docs/usecases/team-workflows.md" target="_blank" rel="noopener noreferrer">
+                  <div class="doc-card-head">
+                    <span>Team workflows</span>
+                    <span aria-hidden="true">↗</span>
+                  </div>
+                  <p>Onboarding, offboarding, key refresh.</p>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Features (3x3 Grid)
+         ===================================================================== -->
+    <section id="features" class="section section-divider">
+      <div class="container">
+        <span class="eyebrow">Why gopass</span>
+        <h2 class="section-title">Plain files, encrypted. Everything else is a command.</h2>
+        <p class="section-lead">No proprietary vault format and no lock-in. A secret is a file in a repo; gopass is the fast, scriptable, team-friendly way to work with it.</p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>
+            </div>
+            <h3>Git-native history</h3>
+            <p>Every change is a commit. Review, diff and roll back, and let gopass auto-sync in the background.</p>
+            <div class="mini-cmd"><code data-shell>gopass history work/db/prod</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>Fuzzy by default</h3>
+            <p>Type a fragment, get the entry. Or run bare gopass for an interactive shell with tab-completion.</p>
+            <div class="mini-cmd"><code data-shell>gopass aws</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Teams &amp; mounts</h3>
+            <p>Mount many stores into one tree. Each has its own recipients, managed with a single command.</p>
+            <div class="mini-cmd"><code data-shell>gopass recipients add alice@example.org</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </div>
+            <h3>GPG or age</h3>
+            <p>Battle-tested GPG by default, age if you prefer simpler keys. Store on Git, pure-Go Git or plain files.</p>
+            <div class="mini-cmd"><code data-shell>gopass setup --crypto=age</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>TOTP built in</h3>
+            <p>Keep the seed next to the password and get codes from the terminal, even from a QR code on screen.</p>
+            <div class="mini-cmd"><code data-shell>gopass otp -c work/github</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <h3>Made for scripts</h3>
+            <p>Password-only output, per-field access, secrets as env vars or stdin, and documented exit codes.</p>
+            <div class="mini-cmd"><code data-shell>gopass show -o ci/github-token</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </div>
+            <h3>Offline-first</h3>
+            <p>No server, no account, no network needed. Works air-gapped, and audits run locally.</p>
+            <div class="mini-cmd"><code data-shell>gopass audit</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            </div>
+            <h3>Drop-in for pass</h3>
+            <p>Point gopass at your existing password store. Same layout, same keys, nothing to migrate.</p>
+            <div class="mini-cmd"><code data-shell>gopass ls</code></div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Runs everywhere</h3>
+            <p>One Go binary for Linux, macOS, Windows and the BSDs, plus a doctor command to debug your setup.</p>
+            <div class="mini-cmd"><code data-shell>gopass doctor</code></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Teams
+         ===================================================================== -->
+    <section id="teams" class="section section-divider">
+      <div class="container split-grid">
+        <div>
+          <span class="eyebrow">Built for teams</span>
+          <h2 class="section-title">One tree. Many stores. The right people in each.</h2>
+          <p class="section-lead">Most password managers force a choice: personal or shared. gopass mounts as many stores as you need into a single tree, each encrypted to exactly the people who should read it.</p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <h3>Onboard in one command</h3>
+                <p><code class="inline-code">gopass recipients add</code> re-encrypts the store for the new member. Remove access the same way.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <h3>Public keys travel with the store</h3>
+                <p>New members import teammates' keys from the repo itself. No out-of-band key exchange.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <div>
+                <h3>One person, many teams</h3>
+                <p>Mount a store per team, client or family. A single <code class="inline-code">gopass ls</code> shows everything you can reach.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="callout callout-info">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>
+              <strong>Offboarding, honestly:</strong> re-encryption protects everything from now on, but it can't make someone forget what they already read. Rotate the secrets they could access.
+              <a href="https://github.com/gopasspw/gopass/blob/master/docs/usecases/team-workflows.md" target="_blank" rel="noopener noreferrer">Team workflow reference ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="teams-visual">
+          <div class="tree-card">
+            <div class="tree-card-head">
+              <span><span class="sh-prompt">$</span>gopass ls</span>
+              <span class="mount-pill">3 mounts</span>
+            </div>
+            <div class="tree-card-body">
+              <div class="tree-root">gopass</div>
+              <div class="tree-branch">
+                <div>
+                  <div class="tree-mount-name">personal/</div>
+                  <div class="tree-mount-desc">only you</div>
+                </div>
+                <div class="avatars" aria-label="1 recipient">
+                  <span class="avatar av-cyan">A</span>
+                </div>
+              </div>
+              <div class="tree-branch">
+                <div>
+                  <div class="tree-mount-name">work/</div>
+                  <div class="tree-mount-desc">platform team · git.example.org</div>
+                </div>
+                <div class="avatars" aria-label="4 recipients">
+                  <span class="avatar av-cyan">A</span>
+                  <span class="avatar av-amber">B</span>
+                  <span class="avatar av-emerald">C</span>
+                  <span class="avatar av-sky">D</span>
+                </div>
+              </div>
+              <div class="tree-branch">
+                <div>
+                  <div class="tree-mount-name">clients/acme/</div>
+                  <div class="tree-mount-desc">shared with one contractor</div>
+                </div>
+                <div class="avatars" aria-label="2 recipients">
+                  <span class="avatar av-cyan">A</span>
+                  <span class="avatar av-rose">E</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-body">
+              <pre><code data-shell># join the team store and mount it at work/
+gopass clone git@git.example.org:platform/secrets.git work
+
+# add a colleague (re-encrypts the store)
+gopass recipients add --store=work dana@example.org
+gopass sync</code></pre>
+              <button class="copy-btn" type="button" aria-label="Copy team commands"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Automate
+         ===================================================================== -->
+    <section id="automate" class="section section-divider">
+      <div class="container split-grid">
+        <div>
+          <span class="eyebrow">For power users</span>
+          <h2 class="section-title">Scriptable to the bone.</h2>
+          <p class="section-lead">Everything is a command with predictable output and documented exit codes. Pull a secret into a script, a process or a pipeline without it ever touching disk or shell history.</p>
+
+          <dl class="specs-dl">
+            <div>
+              <dt>show -o</dt>
+              <dd>password-only output</dd>
+            </div>
+            <div>
+              <dt>env</dt>
+              <dd>inject as env, stdin or file</dd>
+            </div>
+            <div>
+              <dt>JSON API</dt>
+              <dd>native messaging for browsers</dd>
+            </div>
+            <div>
+              <dt>exit codes</dt>
+              <dd><a href="https://github.com/gopasspw/gopass/blob/master/docs/exit-codes.md" target="_blank" rel="noopener noreferrer">documented, stable ↗</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div style="min-width: 0;">
+          <div id="automate-tabs" class="pill-tabs" role="tablist" data-tabs aria-label="Automation recipes">
+            <button id="tab-shell" class="pill-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-shell">Shell scripts</button>
+            <button id="tab-env" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-env" tabindex="-1">Run with secrets</button>
+            <button id="tab-git" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-git" tabindex="-1">Git credentials</button>
+            <button id="tab-dotfiles" class="pill-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-dotfiles" tabindex="-1">Dotfiles</button>
+          </div>
+
+          <div id="panel-shell" class="tab-panel" role="tabpanel" aria-labelledby="tab-shell">
+            <div class="code-panel">
+              <div class="code-panel-body">
+                <pre><code data-shell># password only, safe inside $( )
+export GITHUB_TOKEN=$(gopass show -o ci/github-token)
+
+# a single field of a key/value secret
+gopass show work/db/prod username
+
+# pipe a value in; nothing lands in your shell history
+printf '%s' "$NEW_TOKEN" | gopass insert -f ci/github-token</code></pre>
+                <button class="copy-btn" type="button" aria-label="Copy shell script recipes"></button>
+              </div>
+              <div class="code-panel-foot"><code class="inline-code">-o</code> prints just the password. No decoration to strip, no prompt to fight.</div>
+            </div>
+          </div>
+
+          <div id="panel-env" class="tab-panel" role="tabpanel" aria-labelledby="tab-env" hidden>
+            <div class="code-panel">
+              <div class="code-panel-body">
+                <pre><code data-shell># inject secrets as environment variables
+gopass env db/prod psql -U admin mydb
+
+# pass a secret over stdin (never enters the environment)
+gopass env --stdin ci/registry docker login -u bot --password-stdin ghcr.io
+
+# expose secrets as a temporary file cleaned up on exit
+gopass env --file ci/tls ./run.sh</code></pre>
+                <button class="copy-btn" type="button" aria-label="Copy gopass env recipes"></button>
+              </div>
+              <div class="code-panel-foot">Environment variables are visible to same-user processes. Prefer <code class="inline-code">--stdin</code> or <code class="inline-code">--file</code> when that matters.</div>
+            </div>
+          </div>
+
+          <div id="panel-git" class="tab-panel" role="tabpanel" aria-labelledby="tab-git" hidden>
+            <div class="code-panel">
+              <div class="code-panel-body">
+                <pre><code data-shell># use gopass as Git's credential helper globally
+git-credential-gopass configure --global
+
+# or scope a single repo to a team store
+git-credential-gopass configure --local --store=ci-team</code></pre>
+                <button class="copy-btn" type="button" aria-label="Copy Git credential commands"></button>
+              </div>
+              <div class="code-panel-foot">Powered by <a href="https://github.com/gopasspw/git-credential-gopass" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-700); font-weight: 500;">git-credential-gopass ↗</a>.</div>
+            </div>
+          </div>
+
+          <div id="panel-dotfiles" class="tab-panel" role="tabpanel" aria-labelledby="tab-dotfiles" hidden>
+            <div class="code-panel">
+              <div class="code-panel-head">
+                <span>~/.local/share/chezmoi/dot_npmrc.tmpl</span>
+              </div>
+              <div class="code-panel-body">
+                <pre><code data-raw="//registry.npmjs.org/:_authToken={{ gopass &quot;dev/npm-token&quot; }}">//registry.npmjs.org/:_authToken={{ gopass "dev/npm-token" }}</code></pre>
+                <button class="copy-btn" type="button" aria-label="Copy chezmoi template"></button>
+              </div>
+              <div class="code-panel-foot"><a href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-700); font-weight: 500;">chezmoi ↗</a> includes a native <code class="inline-code">gopass</code> template function out of the box.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Integrations (12 Cards)
+         ===================================================================== -->
+    <section id="integrations" class="section section-divider">
+      <div class="container">
+        <span class="eyebrow">Ecosystem</span>
+        <h2 class="section-title">Plays well with the tools you already use.</h2>
+        <p class="section-lead">Keep your secrets in one encrypted store and connect browsers, editors, launchers and CI pipelines around it.</p>
+
+        <div class="integrations-grid">
+          <a class="int-card" href="https://github.com/gopasspw/gopassbridge" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">gopassbridge</span>
+              <span class="int-tag">Browser</span>
+            </div>
+            <p>Autofill logins and TOTP codes in Firefox, Chrome and Chromium browsers.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/git-credential-gopass" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">git-credential-gopass</span>
+              <span class="int-tag">Git</span>
+            </div>
+            <p>Store and retrieve HTTPS tokens directly through Git's credential helper.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/kubectl-gopass" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">kubectl gopass</span>
+              <span class="int-tag">Kubernetes</span>
+            </div>
+            <p>Read and write Kubernetes secrets straight from your gopass store.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/camptocamp/terraform-provider-pass" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">Terraform provider</span>
+              <span class="int-tag">IaC</span>
+            </div>
+            <p>Reference encrypted store entries directly inside Terraform modules.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/twpayne/chezmoi" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">chezmoi</span>
+              <span class="int-tag">Dotfiles</span>
+            </div>
+            <p>Native template function to inject secrets into your managed dotfiles.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/gopass-summon-provider" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">summon provider</span>
+              <span class="int-tag">CI/CD</span>
+            </div>
+            <p>Feed gopass secrets into build and deployment steps via Summon.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/gopass-hibp" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">gopass-hibp</span>
+              <span class="int-tag">Audit</span>
+            </div>
+            <p>Check your store against Have I Been Pwned dumps, online or offline.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/nikicat/gopass-secret-service" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">Secret Service</span>
+              <span class="int-tag">Linux desktop</span>
+            </div>
+            <p>D-Bus daemon backing the freedesktop Secret Service API with gopass.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/gopass-alfred" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">Alfred</span>
+              <span class="int-tag">macOS launcher</span>
+            </div>
+            <p>Search entries and copy passwords straight from Alfred.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/raycast/extensions/tree/main/extensions/gopass" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">Raycast</span>
+              <span class="int-tag">macOS launcher</span>
+            </div>
+            <p>Fuzzy-find credentials and one-time codes without leaving Raycast.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/codecentric/gopass-ui" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">gopass-ui</span>
+              <span class="int-tag">Desktop GUI</span>
+            </div>
+            <p>Optional cross-platform desktop UI for teammates who prefer a window.</p>
+          </a>
+
+          <a class="int-card" href="https://github.com/gopasspw/gopass/blob/master/docs/features.md#mobile-apps" target="_blank" rel="noopener noreferrer">
+            <div class="int-head">
+              <span class="int-name">iOS &amp; Android</span>
+              <span class="int-tag">Mobile</span>
+            </div>
+            <p>Compatible with Pass for iOS and Password Store for Android.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Security
+         ===================================================================== -->
+    <section id="security" class="section section-divider">
+      <div class="container">
+        <span class="eyebrow">Security</span>
+        <h2 class="section-title">Trust the boring parts.</h2>
+        <p class="section-lead">No custom vault crypto, no hosted backend, and no surprise compromises. Read our <a href="https://github.com/gopasspw/gopass/blob/master/docs/security.md" target="_blank" rel="noopener noreferrer" style="color: var(--cyan-700); font-weight: 500;">threat model and security docs ↗</a>.</p>
+
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Boring, proven crypto</h3>
+            <p>GnuPG by default or age (experimental). gopass wraps the cryptographic tools you already audit and trust instead of inventing a new format.</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </div>
+            <h3>You hold the keys</h3>
+            <p>Private keys stay local (or on your YubiKey). Secrets live in a Git repo you control. There is no gopass cloud and no account to breach.</p>
+          </div>
+
+          <div class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Open and inspectable</h3>
+            <p>MIT licensed, monitored via OpenSSF Scorecard, and every release archive ships with an SBOM so you can verify exactly what you run.</p>
+          </div>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card">
+            <h3>gopass is a great fit if…</h3>
+            <ul class="fit-list">
+              <li><span class="fit-yes" aria-hidden="true">✓</span><span>You live in the terminal and want secrets one keystroke away</span></li>
+              <li><span class="fit-yes" aria-hidden="true">✓</span><span>Your team already shares code through Git</span></li>
+              <li><span class="fit-yes" aria-hidden="true">✓</span><span>You need to script, template or inject credentials</span></li>
+              <li><span class="fit-yes" aria-hidden="true">✓</span><span>You want history, offline use and no vendor in the middle</span></li>
+            </ul>
+          </div>
+
+          <div class="fit-card">
+            <h3>Look elsewhere if…</h3>
+            <ul class="fit-list">
+              <li><span class="fit-no" aria-hidden="true">—</span><span>You need SSO, a hosted admin console or central audit logs</span></li>
+              <li><span class="fit-no" aria-hidden="true">—</span><span>Secret <em>names</em> must be hidden too (paths are plain text)</span></li>
+              <li><span class="fit-no" aria-hidden="true">—</span><span>Nobody on the team is comfortable with Git or keys</span></li>
+            </ul>
+            <p class="fit-footnote">We'd rather tell you now than after you've migrated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Final CTA
+         ===================================================================== -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-inner">
+            <img src="img/logo.png" alt="" class="cta-gopher" width="56" height="87">
+            <h2 class="cta-title">Ready when your shell is.</h2>
+            <p class="cta-sub">Install, run <code class="inline-code">gopass setup</code>, and store your first secret before your coffee cools.</p>
+
+            <div class="cta-cmd">
+              <code id="cta-install-code" data-shell>brew install gopass &amp;&amp; gopass setup</code>
+              <button id="cta-install-copy" class="copy-btn" type="button" data-copy="brew install gopass && gopass setup" aria-label="Copy install and setup command"></button>
+            </div>
+
+            <div class="cta-buttons">
+              <a href="#quickstart" class="btn btn-primary">Other install options →</a>
+              <a href="https://join.slack.com/t/gopassworkspace/shared_invite/zt-17jl74b5x-U1OUW4ts4AQ7eAf2V4QaaQ" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Ask on Slack</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================================================================
+       Footer
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand">
+            <img src="img/logo.png" alt="" width="24" height="37">
+            <span>gopass</span>
+          </a>
+          <p class="footer-desc">The slightly more awesome standard UNIX password manager, for teams and for one.</p>
+          <a href="https://github.com/gopasspw/gopass" class="footer-repo" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+            <span>gopasspw/gopass</span>
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://github.com/gopasspw/gopass" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/blob/master/docs/releases.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="https://github.com/gopasspw/gopass/tree/master/docs" target="_blank" rel="noopener noreferrer">Documentation</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/blob/master/docs/features.md" target="_blank" rel="noopener noreferrer">Features</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/tree/master/docs/commands" target="_blank" rel="noopener noreferrer">Commands</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/blob/master/docs/faq.md" target="_blank" rel="noopener noreferrer">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://join.slack.com/t/gopassworkspace/shared_invite/zt-17jl74b5x-U1OUW4ts4AQ7eAf2V4QaaQ" target="_blank" rel="noopener noreferrer">Slack</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/blob/master/docs/security.md" target="_blank" rel="noopener noreferrer">Security docs</a></li>
+            <li><a href="https://github.com/gopasspw/gopass/graphs/contributors" target="_blank" rel="noopener noreferrer">Contributors</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Released under the MIT license.</span>
+        <span>gopass Gopher by Vincent Leinweber, remixed from the Renée French original Gopher.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
